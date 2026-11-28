@@ -1,0 +1,29 @@
+# Installed WebView2 SDK and local packaging output
+/webview2/
+/Panel.ico
+target/
+dist/
+build/
+bundle/
+node_modules/
+*.exe
+*.dll
+*.msi
+*.dmg
+*.zip
+*.app/
+*.nupkg
+*.log
+
+# Local settings and signing material
+/Profile/
+/settings.json
+/position.json
+/theme.txt
+.env
+.env.*
+*.p12
+*.pfx
+*.key
+.DS_Store
+Thumbs.db
