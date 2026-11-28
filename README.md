@@ -54,6 +54,6 @@
 | [Feed.js](Feed.js) | 两个桌面版本共享的列表、翻页、筛选和图片阅读逻辑 |
 | [desktop/](desktop/) | Tauri 跨平台窗口、工具栏和安装包配置 |
 
-Windows PowerShell + WebView2 版已在本机运行验证，并已生成 Windows 11 x64 试用安装包。Tauri 版配置面向 Windows 11 x64 和 Apple Silicon Mac，Mac 真机验证待完成。macOS 测试配置使用 ad-hoc 签名，正式公证需要 Apple Developer ID。 [双端打包说明](desktop/README.md)
+已生成 Windows 11 x64 试用安装器和 Apple Silicon macOS 试用包。Windows 安装器使用 PowerShell + WebView2 小窗。Mac 试用包是包含 ad-hoc 签名 `.app` 的 ZIP，面向 macOS 14 及以上，真机启动待验证。 [双端打包说明](desktop/README.md)
 
 仓库包含源码、文档、截图和图标。安装包、构建产物、下载的 WebView2 SDK 和本地浏览器资料均在版本控制范围之外。项目与小红书官方无隶属关系。

@@ -767,7 +767,7 @@ fn main() {
                                 let state = main.state::<Shared>();
                                 if let Ok(mut panel) = state.try_lock() {
                                     let _ = tick(&window, &mut panel);
-                                }
+                                };
                             }
                             flag.store(false, Ordering::Release);
                         })
