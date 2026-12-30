@@ -60,7 +60,7 @@ async function controls(t, nickname = () => null) {
         }
       },
     },
-    app: { getVersion: async () => '0.1.1' },
+    app: { getVersion: async () => '0.2.0' },
   };
   run('../ui/panel.js');
 

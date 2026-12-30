@@ -14,16 +14,20 @@
 | :---: | :---: | :---: |
 | <img src="assets/screenshots/mac-feed.jpg" width="256" alt="浅色图文列表，每页五条笔记"> | <img src="assets/screenshots/mac-search.jpg" width="256" alt="深色模式搜索日落，展示视频结果"> | <img src="assets/screenshots/mac-settings.jpg" width="256" alt="设置快捷键、收起延迟和切换两个账号"> |
 
-演示图使用当前分支的界面代码在 WebKit 中离线渲染，笔记、插图和昵称均为示例。实际毛玻璃颜色随桌面背景变化。
+演示图使用v0.2.0 的界面代码在 WebKit 中离线渲染，笔记、插图和昵称均为示例。实际毛玻璃颜色随桌面背景变化。
 
 ## 下载与安装
 
-下面是 **v0.1.1** 的安装包。上方演示的是 `main` 分支开发版，新版界面、搜索和多账号等改动尚未打包发布。想体验当前版本，可按[源码构建说明](desktop/README.md#macos-apple-silicon)在 Mac 上运行。
+**[小红薯 v0.2.0](https://github.com/cuixiaoyan/xiaoshu-reader/releases/tag/v0.2.0)** · [校验文件 SHA256SUMS.txt](https://github.com/cuixiaoyan/xiaoshu-reader/releases/download/v0.2.0/SHA256SUMS.txt)
+
+升级前请先退出旧版小窗。Mac 和 Windows 使用不同的桌面界面，功能以各平台说明为准。
 
 | 系统 | 下载 | 安装方法 |
 | --- | --- | --- |
-| Windows 11（x64） | [下载 EXE 安装器](https://github.com/cuixiaoyan/xiaoshu-reader/releases/download/v0.1.1/XiaoshuReader-0.1.1-windows-x64-setup.exe) | 退出旧版小窗后运行安装器，再从桌面的「小红书小窗（安装版）」打开。 |
-| macOS 14 及以上（Apple Silicon） | [下载 Mac 试装包](https://github.com/cuixiaoyan/xiaoshu-reader/releases/download/v0.1.1/XiaoshuReader-0.1.1-macos-arm64.zip) | 解压 ZIP，把 `.app` 拖到「应用程序」。此版本采用 ad-hoc 签名，尚未通过 Apple 公证。 |
+| macOS 14 及以上（Apple Silicon） | [DMG](https://github.com/cuixiaoyan/xiaoshu-reader/releases/download/v0.2.0/XiaoshuReader-0.2.0-macos-arm64.dmg) · [ZIP](https://github.com/cuixiaoyan/xiaoshu-reader/releases/download/v0.2.0/XiaoshuReader-0.2.0-macos-arm64.zip) | 打开 DMG 或解压 ZIP，将「小红书小窗」拖入「应用程序」。两个文件包含相同的应用，任选其一。 |
+| Windows 11（x64） | [EXE 安装器](https://github.com/cuixiaoyan/xiaoshu-reader/releases/download/v0.2.0/XiaoshuReader-0.2.0-windows-x64-setup.exe) | 运行安装器，从桌面的「小红书小窗（安装版）」启动。需安装 WebView2 Runtime。 |
+
+Mac 使用临时签名，未经 Apple 公证。Windows 安装包未签名，本版尚未在 Windows 真机上验证。系统可能提示无法验证开发者，请核对下载来源和校验值。
 
 [查看所有版本](https://github.com/cuixiaoyan/xiaoshu-reader/releases)
 
@@ -31,7 +35,7 @@
 
 首次打开按网页提示扫码登录。拖动顶部点阵，把小窗吸附到屏幕左侧、右侧或顶部。点图钉可以保持展开。
 
-### macOS 开发版
+### macOS 版
 
 - **发现与搜索**　顶部切换图文和视频。点放大镜输入关键词，按回车搜索。切换分类会按原词重新搜索，清空后回到推荐。
 - **翻页与返回**　列表每页最多五条。滚到边缘继续滚动，或用触控板横滑翻页。打开笔记后按 `Esc` 返回原页。
@@ -95,7 +99,7 @@ Windows 小窗使用本机的 WebView2 Runtime，网页登录资料与网页缓�
 | [Feed.js](Feed.js) | 两个桌面版本共享的列表、翻页、筛选和图片阅读逻辑 |
 | [desktop/](desktop/) | Tauri 跨平台窗口、工具栏和安装包配置 |
 
-Windows 安装器使用 PowerShell + WebView2 小窗，Mac 试装包使用 Tauri。 [双端打包说明](desktop/README.md)
+Windows 安装器使用 PowerShell + WebView2 小窗，Mac 版使用 Tauri。 [双端打包说明](desktop/README.md)
 
 </details>
 

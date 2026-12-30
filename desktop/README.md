@@ -6,9 +6,16 @@
 
 ## Windows 11 x64
 
-在 Windows 上安装 Rust、Visual Studio C++ 生成工具和 Tauri CLI 2。关闭旧版小窗后再启动迁移版。两个版本使用同一 Windows 互斥锁保护原 WebView2 资料，升级测试需要确认现场登录能否沿用。
+GitHub Releases 的 Windows 安装包采用 PowerShell 和 WebView2。安装 NSIS 3 后，在仓库根目录的 Windows PowerShell 中运行以下命令。SDK 下载和校验由准备脚本完成。
 
-授权构建后，在本目录执行 `cargo tauri build --target x86_64-pc-windows-msvc`。安装产物位于相应目标目录的 `release/bundle/nsis`。安装程序采用当前用户安装，并处理 WebView2 运行时缺失的情况。
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\Setup-WebView2.ps1
+if ($LASTEXITCODE -ne 0) { throw "WebView2 SDK 安装失败" }
+$version = (Get-Content -Raw -Encoding UTF8 .\desktop\tauri.conf.json | ConvertFrom-Json).version
+makensis.exe /INPUTCHARSET UTF8 "/DVERSION=$version" .\desktop\windows\setup.nsi
+```
+
+安装程序写入当前用户的 `%LOCALAPPDATA%\Programs\XiaoshuReader`，卸载时保留 `%LOCALAPPDATA%\XhsCornerPanel` 中的偏好和网页登录资料。Windows 上的 Tauri 迁移版仍需单独测试。
 
 ## macOS Apple Silicon
 
