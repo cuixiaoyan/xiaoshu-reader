@@ -13,11 +13,18 @@
     <button type="button" class="icon" title="返回" aria-label="返回" data-action="back">
       <svg viewBox="0 0 20 20"><path d="m9 4-6 6 6 6M3 10h14"/></svg>
     </button>
+    <div id="note-actions" hidden role="group" aria-label="笔记操作">
+      <button type="button" value="copy">复制笔记链接</button>
+      <button type="button" value="open">在浏览器打开</button>
+      <button type="button" value="cancel">取消</button>
+    </div>
     <nav aria-label="内容筛选">
-      <button type="button" aria-pressed="false" data-mode="all">全部</button>
       <button type="button" aria-pressed="true" data-mode="image">图文</button>
       <button type="button" aria-pressed="false" data-mode="video">视频</button>
     </nav>
+    <button class="icon" id="tools" type="button" title="搜索" aria-label="搜索">
+      <svg viewBox="0 0 20 20"><circle cx="8" cy="8" r="5.8"/><path d="m12.4 12.4 5 5"/></svg>
+    </button>
     <button type="button" class="icon drag" id="move" title="拖动吸附" aria-label="拖动小窗">
       <svg viewBox="0 0 20 20"><path d="M6 7h.01m4 0h.01m4 0h.01M6 13h.01m4 0h.01m4 0h.01"/></svg>
     </button>
@@ -34,15 +41,37 @@
     <button type="button" class="icon" title="关闭" aria-label="关闭" data-action="close">
       <svg viewBox="0 0 20 20"><path d="m5 5 10 10M5 15 15 5"/></svg>
     </button>
+    <form id="search" role="search" hidden>
+      <input id="query" type="search" placeholder="搜索小红书" aria-label="搜索小红书" maxlength="100" autocomplete="off" enterkeyhint="search">
+      <button type="submit">搜索</button>
+      <button type="button" id="cancel-search">取消</button>
+    </form>
   </header>
   <main id="settings" hidden>
-    <h1>设置</h1>
     <form>
-      <label>快捷键 <select name="hotkey"><option>Ctrl+Alt+X</option><option>Ctrl+Alt+Shift+X</option></select></label>
-      <label>收起延迟 <select name="collapseDelay"><option value="110">0.11 秒</option><option value="250">0.25 秒</option><option value="500">0.5 秒</option></select></label>
+      <h1>设置</h1>
+      <section class="group">
+        <label>隐藏与恢复<select name="hotkey"><option>Ctrl+Alt+X</option><option>Ctrl+Alt+Shift+X</option></select></label>
+        <label>收起延迟<select name="collapseDelay"><option value="110">0.11 秒</option><option value="250">0.25 秒</option><option value="500">0.5 秒</option></select></label>
+      </section>
+      <section id="account" hidden>
+        <div class="account-heading">
+          <h2>我的账号</h2>
+          <button id="add-account" type="button" title="添加账号" aria-label="添加账号">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10"/></svg>添加
+          </button>
+        </div>
+        <div id="profiles" aria-label="账号列表"></div>
+      </section>
       <output id="status" role="status"></output>
-      <footer><button type="button" data-action="reset-size">还原最小窗口</button><button type="button" data-action="settings">返回</button><button type="submit">保存</button></footer>
+      <footer><button type="button" data-action="settings">取消</button><button type="submit">保存</button></footer>
     </form>
+    <dialog aria-labelledby="question">
+      <h2 id="question"></h2>
+      <p>将清除当前空间的登录信息、网站缓存、旧版阅读记录和清单，未保存的网页内容可能丢失。不会影响手机或浏览器。</p>
+      <output role="status"></output>
+      <footer><button type="button" id="cancel-account" autofocus>取消</button><button type="button" id="confirm-account"></button></footer>
+    </dialog>
   </main>
   <button class="resize" data-resize="width" type="button" title="拖动侧边调整宽度" aria-label="拖动侧边调整宽度"></button>
   <button class="resize" data-resize="height" type="button" title="拖动底边调整高度" aria-label="拖动底边调整高度"></button>

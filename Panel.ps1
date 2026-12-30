@@ -682,8 +682,8 @@ try {
     $toolbar.Controls.Add($actions)
 
     $modeButtons = @{}
-    foreach ($entry in @(@('all','全部'), @('image','图文'), @('video','视频'))) {
-        $button = New-PanelButton $entry[1] 39
+    foreach ($entry in @(@('image','图文'), @('video','视频'))) {
+        $button = New-PanelButton $entry[1] 59
         $button.Tag = $entry[0]
         $button.Add_Click({ param($sender, $eventArgs) Set-PanelMode $sender.Tag })
         $modeButtons[$entry[0]] = $button
@@ -1018,50 +1018,40 @@ try {
             $check = Wait-UiTask (Invoke-Page @'
 (() => {
   const rows = () => [...document.querySelectorAll('#xhs-batch .note-item')].filter(row => row.getClientRects().length);
-  const first = rows()[0];
+  const first = rows()[0].dataset.noteId;
   const next = document.querySelector('[data-next]');
   const previous = document.querySelector('[data-previous]');
   const expected = Number(document.querySelector('#xhs-page-bar').dataset.batch);
-  if (document.querySelector('[data-count]').textContent !== `本批 ${expected} 条`) return [{ mode: 'count', matches: false }];
-  const seen = new Set(rows());
-  const nextCovers = [...document.querySelectorAll('#xhs-batch .note-item')].slice(5, 10)
-    .map(row => row.querySelector('.cover img')).filter(Boolean);
-  if (!nextCovers.length || nextCovers.some(image => image.loading !== 'eager')) return [{ mode: 'preload', matches: false }];
+  if (document.querySelector('[data-count]').textContent !== `${expected} 条`) return [{ mode: 'count', matches: false }];
+  const seen = new Map(rows().map(row => [row.dataset.noteId, Boolean(row.querySelector('.play-icon'))]));
+  if (document.querySelectorAll('#xhs-batch .note-item').length > 5) return [{ mode: 'mount', matches: false }];
   const pages = Math.ceil(expected / 5);
   for (let i = 1; i < pages && !next.disabled; i++) {
     next.click();
     if (rows().length !== Math.min(5, expected - i * 5)) return [{ mode: 'page', matches: false }];
-    rows().forEach(row => seen.add(row));
+    rows().forEach(row => seen.set(row.dataset.noteId, Boolean(row.querySelector('.play-icon'))));
   }
-  window.dispatchEvent(new WheelEvent('wheel', { deltaY: 80, cancelable: true }));
-  if (!next.disabled || document.querySelector('#xhs-page-bar output').textContent !== '已到本批末页，刷新可换一批') {
-    const bar = document.querySelector('#xhs-page-bar');
-    return [{ mode: 'end', matches: false, disabled: next.disabled, label: bar.querySelector('[data-page]').textContent,
-      noteBottom: rows().at(-1)?.getBoundingClientRect().bottom, footerTop: bar.getBoundingClientRect().top,
-      message: bar.querySelector('output').textContent }];
-  }
-  window.dispatchEvent(new WheelEvent('wheel', { deltaY: -80, cancelable: true }));
+  if (!next.disabled || seen.size !== expected) return [{ mode: 'end', matches: false }];
   for (let i = 1; i < pages && !previous.disabled; i++) previous.click();
-  if (seen.size !== expected || rows()[0] !== first) return [{ mode: 'page', matches: false }];
+  if (rows()[0].dataset.noteId !== first) return [{ mode: 'page', matches: false }];
   const indicator = document.querySelector('[data-page]');
-  const scrollers = [document.querySelector('#mfContainer'), document.scrollingElement];
-  window.dispatchEvent(new WheelEvent('wheel', { deltaY: 80, cancelable: true }));
-  const advanced = indicator.textContent.startsWith('2 /');
-  window.dispatchEvent(new WheelEvent('wheel', { deltaY: 80, cancelable: true }));
-  if (!advanced || !indicator.textContent.startsWith('2 /')) return [{ mode: 'wheel', matches: false }];
-  scrollers.forEach(scroller => { scroller.scrollTop = 0; });
-  window.dispatchEvent(new WheelEvent('wheel', { deltaY: -80, cancelable: true }));
-  if (!indicator.textContent.startsWith('1 /') || rows()[0] !== first) return [{ mode: 'reverse wheel', matches: false }];
+  if (pages > 1) {
+    for (const deltaY of [80, 80, -2]) {
+      window.dispatchEvent(new WheelEvent('wheel', { deltaY, cancelable: true }));
+      if (!indicator.textContent.startsWith('2 /')) return [{ mode: 'wheel', matches: false }];
+    }
+    previous.click();
+    if (rows()[0].dataset.noteId !== first) return [{ mode: 'previous', matches: false }];
+  }
   const theme = document.documentElement.dataset.xhsTheme;
   const filters = ['video', 'image'].map(mode => {
     window.xhsPanel.setAppearance(mode, theme);
-    const candidates = [...document.querySelectorAll('#xhs-batch .note-item')].filter(row =>
-      Boolean(row.querySelector('.play-icon')) === (mode === 'video'));
-    const pages = Math.ceil(candidates.length / 5);
-    let matches = rows().length === Math.min(5, candidates.length);
-    for (let i = 1; i < pages; i++) {
-      next.click();
-      matches &&= rows().length === Math.min(5, candidates.length - i * 5);
+    const candidates = [...seen.values()].filter(video => video === (mode === 'video'));
+    let matches = true;
+    for (let i = 0; i < Math.max(1, Math.ceil(candidates.length / 5)); i++) {
+      if (i) next.click();
+      matches &&= rows().length === Math.min(5, candidates.length - i * 5)
+        && rows().every(row => Boolean(row.querySelector('.play-icon')) === (mode === 'video'));
     }
     return { mode, matches };
   });

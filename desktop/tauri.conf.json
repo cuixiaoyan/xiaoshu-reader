@@ -5,6 +5,7 @@
   "identifier": "com.xiaoshu.reader",
   "build": { "frontendDist": "ui" },
   "app": {
+    "macOSPrivateApi": true,
     "windows": [],
     "withGlobalTauri": true,
     "security": {
